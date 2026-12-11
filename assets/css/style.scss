@@ -27,9 +27,71 @@ section h4 { font-size: 16px; }
 
 th, td { line-height: 1.6; }
 
-.wrapper { width: 900px; }
+.wrapper { width: 1180px; }
 
-@media print, screen and (max-width: 900px) {
+/* Two columns: the table of contents on the left, the page on the right. */
+.layout {
+  display: flex;
+  align-items: flex-start;
+}
+
+.sidebar {
+  flex: 0 0 260px;
+  position: sticky;
+  top: 0;
+  max-height: 100vh;
+  overflow-y: auto;
+  padding: 15px 0 15px 20px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.sidebar summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #222;
+}
+
+.sidebar ul {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+
+.sidebar li { margin: 2px 0; }
+.sidebar .sub { margin: 2px 0 6px 12px; }
+.sidebar .sub summary { font-weight: 400; color: #555; font-size: 13px; }
+.sidebar .sub li { font-size: 13px; }
+.sidebar li.current > a { font-weight: 700; color: #222; }
+
+.layout > section {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Previous / next links at the bottom of each page. */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 40px;
+  padding-top: 15px;
+  border-top: 1px solid #aaa;
+}
+
+.pager .next { margin-left: auto; text-align: right; }
+
+@media print, screen and (max-width: 1180px) {
   body { padding: 0; }
   .wrapper { width: 100%; border-radius: 0; }
+}
+
+/* Narrow screens: the table of contents goes above the page, closed. */
+@media screen and (max-width: 800px) {
+  .layout { display: block; }
+  .sidebar {
+    position: static;
+    max-height: none;
+    padding: 10px 20px;
+  }
 }

@@ -1,0 +1,86 @@
+# Sidebar table of contents and the page order for the previous / next links.
+- title: トップ
+  url: /
+- title: "1. バトルの流れ"
+  url: /01_battle_flow.html
+- title: "2. 行動順の決定"
+  url: /02_turn_order.html
+- title: "3. ダメージ計算"
+  url: /03_damage.html
+- title: "4. タイプ相性"
+  url: /04_types.html
+- title: "5. 状態異常"
+  url: /05_status.html
+- title: "6. 能力ランク変化"
+  url: /06_stat_stages.html
+- title: "7. 交代で消える状態"
+  url: /07_volatile.html
+- title: "8. 場の状態と天気"
+  url: /08_field.html
+- title: "9. 技の仕様"
+  url: /moves/
+  children:
+    - title: "攻撃技の共通ルール"
+      url: /moves/common.html
+    - title: "まもる・こらえる系"
+      url: /moves/protect.html
+    - title: "先制技・後攻技"
+      url: /moves/priority.html
+    - title: "急所に当たりやすい技"
+      url: /moves/critical.html
+    - title: "連続攻撃技"
+      url: /moves/multi_hit.html
+    - title: "固定ダメージ技"
+      url: /moves/fixed_damage.html
+    - title: "一撃必殺技"
+      url: /moves/ohko.html
+    - title: "反撃技"
+      url: /moves/counter.html
+    - title: "威力が変わる技"
+      url: /moves/variable_power.html
+    - title: "2 ターン技"
+      url: /moves/two_turn.html
+    - title: "反動で動けなくなる技"
+      url: /moves/recharge.html
+    - title: "反動ダメージ技・自分がひんしになる技"
+      url: /moves/recoil.html
+    - title: "HP を吸い取る技"
+      url: /moves/drain.html
+    - title: "連続で使い続ける技"
+      url: /moves/consecutive.html
+    - title: "しめつける系"
+      url: /moves/trap.html
+    - title: "追加効果で状態異常にする技"
+      url: /moves/status_effect.html
+    - title: "追加効果でひるませる技"
+      url: /moves/flinch.html
+    - title: "相手を状態異常にする変化技"
+      url: /moves/status_move.html
+    - title: "こんらん・メロメロにする技"
+      url: /moves/confuse.html
+    - title: "能力ランクを変える技"
+      url: /moves/stat_stage.html
+    - title: "HP 回復技"
+      url: /moves/heal.html
+    - title: "場に効果を残す技"
+      url: /moves/field.html
+    - title: "天気を変える技"
+      url: /moves/weather.html
+    - title: "交代に関わる技"
+      url: /moves/switching.html
+    - title: "技を封じる技"
+      url: /moves/block.html
+    - title: "他の技を使う技"
+      url: /moves/borrow.html
+    - title: "みがわり"
+      url: /moves/substitute.html
+    - title: "へんしん・テクスチャー系"
+      url: /moves/transform.html
+    - title: "時間差で効く技"
+      url: /moves/delayed.html
+    - title: "命中に関わる技"
+      url: /moves/accuracy.html
+    - title: "その他の技"
+      url: /moves/misc.html
+- title: "10. アイテムの仕様"
+  url: /items.html

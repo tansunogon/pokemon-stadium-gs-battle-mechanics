@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="{{ site.lang | default: "ja" }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+    <link rel="stylesheet" href="{{ "/assets/css/style.css?v=" | append: site.github.build_revision | relative_url }}">
+  </head>
+  <body>
+{%- assign cur = page.url | replace: "README.html", "" | replace: "index.html", "" -%}
+{%- comment -%} One flat list of "url|title" for the previous / next links. {%- endcomment -%}
+{%- assign flat = "" -%}
+{%- for item in site.data.nav -%}
+  {%- assign flat = flat | append: item.url | append: "|" | append: item.title | append: ";;" -%}
+  {%- for child in item.children -%}
+    {%- assign flat = flat | append: child.url | append: "|" | append: child.title | append: ";;" -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- assign pages_in_order = flat | split: ";;" -%}
+{%- assign cur_index = -1 -%}
+{%- for entry in pages_in_order -%}
+  {%- assign parts = entry | split: "|" -%}
+  {%- if parts[0] == cur -%}{%- assign cur_index = forloop.index0 -%}{%- endif -%}
+{%- endfor -%}
+    <div class="wrapper">
+      <header>
+        <h1><a href="{{ "/" | relative_url }}">{{ site.title }}</a></h1>
+      </header>
+      <div class="layout">
+        <nav class="sidebar">
+          <details class="sidebar-toggle" open>
+            <summary>目次</summary>
+            <ul>
+            {%- for item in site.data.nav %}
+              <li{% if item.url == cur %} class="current"{% endif %}>
+                <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+                {%- if item.children %}
+                {%- assign in_section = false -%}
+                {%- if cur contains item.url and item.url != "/" -%}{%- assign in_section = true -%}{%- endif %}
+                <details class="sub"{% if in_section %} open{% endif %}>
+                  <summary>系統の一覧</summary>
+                  <ul>
+                  {%- for child in item.children %}
+                    <li{% if child.url == cur %} class="current"{% endif %}><a href="{{ child.url | relative_url }}">{{ child.title }}</a></li>
+                  {%- endfor %}
+                  </ul>
+                </details>
+                {%- endif %}
+              </li>
+            {%- endfor %}
+            </ul>
+          </details>
+        </nav>
+        <section>
+          {{ content }}
+
+          {%- if cur_index >= 0 %}
+          <nav class="pager">
+            {%- if cur_index > 0 -%}
+              {%- assign prev_index = cur_index | minus: 1 -%}
+              {%- assign prev = pages_in_order[prev_index] | split: "|" %}
+            <a class="prev" href="{{ prev[0] | relative_url }}">&larr; {{ prev[1] }}</a>
+            {%- else %}
+            <span></span>
+            {%- endif -%}
+            {%- assign next_index = cur_index | plus: 1 -%}
+            {%- if next_index < pages_in_order.size -%}
+              {%- assign next = pages_in_order[next_index] | split: "|" %}
+            <a class="next" href="{{ next[0] | relative_url }}">{{ next[1] }} &rarr;</a>
+            {%- endif %}
+          </nav>
+          {%- endif %}
+        </section>
+      </div>
+    </div>
+    <script>
+      // On a narrow screen the table of contents starts closed.
+      if (window.matchMedia("(max-width: 800px)").matches) {
+        document.querySelector(".sidebar-toggle").removeAttribute("open");
+      }
+    </script>
+  </body>
+</html>
