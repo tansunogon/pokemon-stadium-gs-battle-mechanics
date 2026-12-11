@@ -1,0 +1,35 @@
+---
+---
+
+@import "{{ site.theme }}";
+
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP",
+               "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
+  font-weight: 400;
+  color: #333;
+}
+
+section {
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+section h1 { font-size: 26px; }
+section h2 { font-size: 21px; border-bottom: 1px solid #aaa; padding-bottom: 4px; }
+section h3 { font-size: 18px; }
+section h4 { font-size: 16px; }
+
+th, td { line-height: 1.6; }
+
+.wrapper { width: 900px; }
+
+@media print, screen and (max-width: 900px) {
+  body { padding: 0; }
+  .wrapper { width: 100%; border-radius: 0; }
+}
