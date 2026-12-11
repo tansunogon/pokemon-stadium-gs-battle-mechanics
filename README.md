@@ -121,7 +121,7 @@
 ### 9. [技の仕様](moves/README.md)
 - [技一覧（索引）](moves/README.md#技一覧50-音順)
 - [攻撃技の共通ルール](moves/common.md)（追加効果の発動率、みがわりへの攻撃）
-- [**まもる・こらえる系**](moves/protect.md)（まもる・みきり・こらえる）
+- [まもる・こらえる系](moves/protect.md)（まもる・みきり・こらえる）
 - [先制技・後攻技](moves/priority.md)
 - [急所に当たりやすい技](moves/critical.md)
 - [連続攻撃技](moves/multi_hit.md)（2 回攻撃・2〜5 回攻撃・トリプルキック）
