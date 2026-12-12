@@ -39,6 +39,7 @@ th, td { line-height: 1.6; }
   flex: 0 0 260px;
   position: sticky;
   top: 0;
+  box-sizing: border-box;  /* the max-height includes the padding */
   max-height: 100vh;
   overflow-y: auto;
   padding: 15px 0 15px 20px;
