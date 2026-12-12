@@ -76,9 +76,27 @@
     </div>
     <script>
       // On a narrow screen the table of contents starts closed.
-      if (window.matchMedia("(max-width: 800px)").matches) {
+      var narrow = window.matchMedia("(max-width: 800px)");
+      if (narrow.matches) {
         document.querySelector(".sidebar-toggle").removeAttribute("open");
       }
+
+      // The sticky table of contents starts below the page header, so a fixed
+      // 100vh height would push its last entries below the bottom of the window
+      // until the page itself is scrolled. Fit it to the part of the window
+      // that is actually left below its top edge.
+      (function () {
+        var sidebar = document.querySelector(".sidebar");
+        var layout = document.querySelector(".layout");
+        function fit() {
+          if (narrow.matches) { sidebar.style.maxHeight = ""; return; }
+          var top = Math.max(0, layout.getBoundingClientRect().top);
+          sidebar.style.maxHeight = (window.innerHeight - top) + "px";
+        }
+        window.addEventListener("scroll", fit, { passive: true });
+        window.addEventListener("resize", fit);
+        fit();
+      })();
     </script>
   </body>
 </html>
