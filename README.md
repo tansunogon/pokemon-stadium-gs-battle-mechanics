@@ -1,3 +1,7 @@
+---
+title: "ポケモンスタジアム金銀 バトル仕様"
+description: "ポケモンスタジアム金銀（N64）のバトルが実際にどう動くのかをまとめた攻略資料。行動順・ダメージ計算・タイプ相性・状態異常・能力ランク・技・持ち物の仕様を、例外的な場面まで網羅して解説します。"
+---
 # pokemon-stadium-gs-battle-mechanics
 ポケモンスタジアム金銀 バトル仕様 / Pokémon Stadium 2 Battle Mechanics
 
