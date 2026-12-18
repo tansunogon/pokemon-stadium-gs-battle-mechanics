@@ -88,6 +88,9 @@ description: "ポケモンスタジアム金銀の かまいたち・ゴッド�
 - **本文に書いてあることだけを書く。** 本文にない内容や、`（未確認）` の項目を言い切る形で書かない。
   技名・道具名の表記は本文と同じにする。
 - 値は `"` で囲む。値の中に `"` は使わない。
+- **`README.md` には `permalink` も書く**（`README.md` は `permalink: /`、`moves/README.md` は
+  `permalink: /moves/`）。front matter のある README はディレクトリのトップにならず
+  `README.html` として公開されるため、書かないと `/` や `/moves/` が見られなくなる。
 - ページを追加したら front matter も書く。節を足したり技を移したりしてページの中身が変わったら、
   title と description も合わせて直す。
 
