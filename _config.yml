@@ -30,6 +30,10 @@ defaults:
     values:
       layout: default
   - scope:
+      path: README.md
+    values:
+      title: ポケモンスタジアム金銀 バトル仕様
+  - scope:
       path: googlece2a9a966bd43e23.html
     values:
       sitemap: false
